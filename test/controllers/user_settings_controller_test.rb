@@ -16,8 +16,6 @@ class UserSettingsControllerTest < ActionDispatch::IntegrationTest
     post login_url, params: { email: user.email, password: "password123" }
     assert_response :success
     
-    old_dark_mode = user.user_settings.dark_mode
-    
     patch user_settings_url, params: { user_settings: { dark_mode: true } }
     
     assert_response :ok
@@ -33,8 +31,6 @@ class UserSettingsControllerTest < ActionDispatch::IntegrationTest
     
     post login_url, params: { email: user.email, password: "password123" }
     assert_response :success
-    
-    old_dark_mode = user.user_settings.dark_mode
     
     patch user_settings_url, params: { user_settings: { dark_mode: false } }
     
